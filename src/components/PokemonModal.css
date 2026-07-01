@@ -1,0 +1,236 @@
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s;
+  padding: 1rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-content {
+  background: linear-gradient(160deg, #1a2744 0%, #0f1a30 50%, #1a2744 100%);
+  border: 2px solid var(--pokemon-yellow);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 480px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 0 60px rgba(255, 222, 0, 0.12), 0 20px 60px rgba(0, 0, 0, 0.5);
+  animation: modalPop 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes modalPop {
+  from { transform: scale(0.5) translateY(40px); opacity: 0; }
+  to { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.modal-content::-webkit-scrollbar { width: 4px; }
+.modal-content::-webkit-scrollbar-thumb { background: var(--pokemon-yellow); border-radius: 4px; }
+
+.close-btn {
+  position: absolute;
+  top: 0.8rem;
+  right: 1.2rem;
+  font-size: 2.2rem;
+  color: var(--pokemon-yellow);
+  cursor: pointer;
+  transition: transform 0.3s;
+  background: none;
+  border: none;
+  font-family: 'Press Start 2P', cursive;
+  line-height: 1;
+  opacity: 0.8;
+}
+
+.close-btn:hover {
+  transform: rotate(90deg) scale(1.2);
+  opacity: 1;
+}
+
+.modal-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.modal-header img {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(255, 222, 0, 0.2));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.modal-name {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 1rem;
+  color: var(--pokemon-yellow);
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.modal-number {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.modal-types {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.modal-types .type-badge {
+  font-size: 0.65rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.modal-types .type-badge.electric { color: #333; }
+.modal-types .type-badge.ice { color: #333; }
+.modal-types .type-badge.ground { color: #333; }
+.modal-types .type-badge.steel { color: #333; }
+
+.modal-description {
+  font-size: 0.85rem;
+  color: #bbb;
+  text-align: center;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  padding: 0 0.5rem;
+}
+
+.modal-section {
+  margin-bottom: 1rem;
+}
+
+.modal-section h3 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.55rem;
+  color: var(--pokemon-yellow);
+  margin-bottom: 0.5rem;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.modal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.modal-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.modal-stat .label {
+  font-size: 0.5rem;
+  color: #999;
+  text-transform: uppercase;
+  font-family: 'Press Start 2P', cursive;
+}
+
+.modal-stat .value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--pokemon-yellow);
+}
+
+.modal-abilities {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.modal-abilities li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.ability-name {
+  font-size: 0.8rem;
+  color: #ddd;
+  text-transform: capitalize;
+}
+
+.hidden-badge {
+  font-size: 0.5rem;
+  background: var(--pokemon-gold);
+  color: #222;
+  padding: 0.15rem 0.5rem;
+  border-radius: 10px;
+  font-family: 'Press Start 2P', cursive;
+}
+
+.modal-physical {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.physical-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  padding: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.physical-item .label {
+  font-size: 0.5rem;
+  color: #999;
+  text-transform: uppercase;
+  font-family: 'Press Start 2P', cursive;
+}
+
+.physical-item .value {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--pokemon-yellow);
+}
+
+@media (max-width: 480px) {
+  .modal-content { padding: 1.5rem; }
+  .modal-name { font-size: 0.75rem; }
+  .modal-stats { grid-template-columns: repeat(2, 1fr); }
+  .modal-header img { width: 140px; height: 140px; }
+}

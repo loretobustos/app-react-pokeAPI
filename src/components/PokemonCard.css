@@ -1,0 +1,338 @@
+.card {
+  perspective: 1200px;
+  height: 440px;
+  cursor: pointer;
+  animation: cardEnter 0.6s ease-out backwards;
+}
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(60px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  transform-style: preserve-3d;
+}
+
+.card:hover .card-inner {
+  transform: rotateY(6deg) rotateX(3deg) translateZ(4px);
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card.selected .card-inner {
+  box-shadow: 0 0 30px rgba(255, 222, 0, 0.3), 0 0 60px rgba(255, 222, 0, 0.1);
+  border-radius: 22px;
+}
+
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-front {
+  background: linear-gradient(160deg, #1a2744 0%, #0f1a30 40%, #1a2744 100%);
+  border: 2px solid var(--pokemon-gold);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-front::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 222, 0, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 80%, rgba(59, 76, 202, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.card.selected .card-front {
+  border-color: var(--pokemon-yellow);
+  box-shadow:
+    0 0 20px rgba(255, 222, 0, 0.2),
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.card-number {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.55rem;
+  color: rgba(255, 255, 255, 0.2);
+  align-self: flex-end;
+  z-index: 1;
+}
+
+.card-image-container {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  position: relative;
+}
+
+.card-image-container::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 222, 0, 0.06) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.card-image-container img {
+  width: 130px;
+  height: 130px;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.5));
+  transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 1;
+}
+
+.card:hover .card-image-container img {
+  transform: scale(1.08);
+}
+
+.card-name {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.6rem;
+  color: var(--pokemon-yellow);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.6);
+  margin-top: 0.2rem;
+  text-align: center;
+  z-index: 1;
+  line-height: 1.4;
+  text-transform: capitalize;
+}
+
+.card-types {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+  z-index: 1;
+}
+
+.type-badge {
+  font-size: 0.55rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+.type-badge.fire { background: #F08030; }
+.type-badge.water { background: #6890F0; }
+.type-badge.grass { background: #78C850; }
+.type-badge.electric { background: #F8D030; color: #333; }
+.type-badge.psychic { background: #F85888; }
+.type-badge.ice { background: #98D8D8; color: #333; }
+.type-badge.dragon { background: #7038F8; }
+.type-badge.dark { background: #705848; }
+.type-badge.fairy { background: #EE99AC; }
+.type-badge.fighting { background: #C03028; }
+.type-badge.flying { background: #A890F0; }
+.type-badge.poison { background: #A040A0; }
+.type-badge.ground { background: #E0C068; color: #333; }
+.type-badge.rock { background: #B8A038; }
+.type-badge.bug { background: #A8B820; }
+.type-badge.ghost { background: #705898; }
+.type-badge.steel { background: #B8B8D0; color: #333; }
+.type-badge.normal { background: #A8A878; }
+
+.card-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: auto;
+  z-index: 1;
+  width: 100%;
+}
+
+.btn-details, .btn-flip, .btn-select {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.4rem;
+  padding: 0.45rem 0.3rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  flex: 1;
+}
+
+.btn-details {
+  background: linear-gradient(135deg, var(--pokemon-yellow), #e6c800);
+  color: #1a1a2e;
+  font-weight: 700;
+}
+
+.btn-details:hover {
+  background: linear-gradient(135deg, #e6c800, var(--pokemon-gold));
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 222, 0, 0.3);
+}
+
+.btn-flip {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-light);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-flip:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.btn-select {
+  background: rgba(255, 255, 255, 0.06);
+  color: #aaa;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.55rem;
+}
+
+.btn-select:hover:not(:disabled) {
+  background: rgba(255, 222, 0, 0.15);
+  color: var(--pokemon-yellow);
+  transform: translateY(-2px);
+}
+
+.btn-select.selected {
+  background: rgba(255, 222, 0, 0.2);
+  color: var(--pokemon-yellow);
+  border-color: var(--pokemon-yellow);
+}
+
+.btn-select:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.card-back {
+  background: linear-gradient(160deg, #1e3050 0%, #0f1a30 50%, #162040 100%);
+  border: 2px solid var(--pokemon-yellow);
+  transform: rotateY(180deg);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  gap: 0.5rem;
+  overflow-y: auto;
+  justify-content: flex-start;
+}
+
+.card-back::-webkit-scrollbar { width: 4px; }
+.card-back::-webkit-scrollbar-thumb { background: var(--pokemon-yellow); border-radius: 4px; }
+
+.card-back-title {
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.5rem;
+  color: var(--pokemon-yellow);
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.card-back-section {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.card-back-section h4 {
+  font-size: 0.45rem;
+  color: var(--pokemon-yellow);
+  margin-bottom: 0.2rem;
+  letter-spacing: 1px;
+  font-family: 'Press Start 2P', cursive;
+  opacity: 0.9;
+}
+
+.card-back-section p {
+  font-size: 0.65rem;
+  color: #bbb;
+  line-height: 1.4;
+}
+
+.card-back-section ul { list-style: none; }
+
+.ability-item {
+  font-size: 0.6rem;
+  color: #bbb;
+  padding: 0.1rem 0;
+  list-style: none;
+  text-transform: capitalize;
+}
+
+.ability-item::before {
+  content: '✦ ';
+  color: var(--pokemon-yellow);
+  opacity: 0.7;
+  font-size: 0.45rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.2rem;
+  width: 100%;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  padding: 0.2rem;
+}
+
+.stat-label {
+  font-size: 0.45rem;
+  color: #999;
+  text-transform: uppercase;
+  font-family: 'Press Start 2P', cursive;
+}
+
+.stat-value {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--pokemon-yellow);
+}
+
+.card-back-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: auto;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .card { height: 400px; }
+  .card-image-container img { width: 110px; height: 110px; }
+  .card-name { font-size: 0.5rem; }
+  .card-image-container { width: 120px; height: 120px; }
+}
